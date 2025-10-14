@@ -1,0 +1,20 @@
+name: Build
+
+on:
+  push:
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build source code
+        run: |
+         ./scripts/build.sh
+        timeout-minutes: 1
+      - name: Test solution
+        run: |
+         ./scripts/test.sh
+        timeout-minutes: 1
